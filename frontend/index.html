@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Shortener</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container">
+    <nav class="nav">
+      <a href="index.html" aria-current="page">Shorten</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+
+    <h1>URL Shortener</h1>
+    <p class="lead">Paste a long URL and get a short one back.</p>
+
+    <!-- A real <form> so pressing Enter submits, and screen readers understand it -->
+    <form id="shortenForm" class="form" novalidate>
+      <label for="urlInput" class="sr-only">Long URL</label>
+      <input type="url" id="urlInput" name="url" placeholder="https://example.com/a/very/long/link" required autocomplete="off">
+
+      <label for="expirySelect" class="sr-only">Link expires</label>
+      <select id="expirySelect" name="expiry">
+        <option value="">Never expires</option>
+        <option value="1">Expires in 1 day</option>
+        <option value="7">Expires in 7 days</option>
+        <option value="30">Expires in 30 days</option>
+      </select>
+
+      <button type="submit" id="shortenBtn">Shorten</button>
+    </form>
+
+    <!-- aria-live makes screen readers announce errors and results -->
+    <p id="errorMsg" class="error" role="alert" hidden></p>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <div class="result-text">
+        <span class="label">Your short link</span>
+        <a id="shortUrl" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <span id="expiryNote" class="muted"></span>
+      </div>
+      <button type="button" id="copyBtn" class="secondary">Copy</button>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

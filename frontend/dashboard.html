@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container wide">
+    <nav class="nav">
+      <a href="index.html">Shorten</a>
+      <a href="dashboard.html" aria-current="page">Dashboard</a>
+    </nav>
+
+    <div class="title-row">
+      <h1>Analytics Dashboard</h1>
+      <button type="button" id="refreshBtn" class="secondary">Refresh</button>
+    </div>
+
+    <!-- Summary numbers from /analytics/summary -->
+    <section class="stats" aria-label="Summary">
+      <div class="stat"><span class="stat-value" id="totalUrls">–</span><span class="stat-label">Links created</span></div>
+      <div class="stat"><span class="stat-value" id="totalClicks">–</span><span class="stat-label">Total clicks</span></div>
+      <div class="stat"><span class="stat-value" id="recentClicks">–</span><span class="stat-label">Clicks, last 24h</span></div>
+    </section>
+
+    <h2>Top 10 links</h2>
+    <p id="status" class="muted" aria-live="polite">Loading…</p>
+    <div class="table-wrap">
+      <table id="topTable" hidden>
+        <thead>
+          <tr><th scope="col">Short code</th><th scope="col">Original URL</th><th scope="col" class="num">Clicks</th></tr>
+        </thead>
+        <tbody id="topBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

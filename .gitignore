@@ -3,3 +3,8 @@ venv/
 .env
 *.db
 .DS_Store
+*.db-shm
+*.db-wal
+.Rhistory
+__pycache__/
+.pytest_cache/

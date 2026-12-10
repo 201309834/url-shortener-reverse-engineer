@@ -14,3 +14,7 @@ CREATE TABLE IF NOT EXISTS clicks (
   ip_hash TEXT
 );
 
+-- Indexes make lookups fast. Without them, SQLite reads every row
+-- to find clicks for one link, which gets slow as clicks grow.
+CREATE INDEX IF NOT EXISTS idx_clicks_short_code ON clicks (short_code);
+CREATE INDEX IF NOT EXISTS idx_clicks_clicked_at ON clicks (clicked_at);
