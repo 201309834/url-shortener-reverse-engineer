@@ -4,14 +4,14 @@ A URL shortening service with click analytics, built with Node.js, Python, and S
 
 ## How it's built
 - **frontend/**: HTML, CSS, and JavaScript. `index.html` shortens links, and `dashboard.html` shows analytics.
-- **api/**: Node.js + Express (port 3000). Creates short links, redirects, logs clicks, and has an admin route.
-- **analytics/**: Python + Flask (port 5001). Reports totals, the top 10 links, and clicks per day.
-- **db/schema.sql**: the SQLite tables (`urls`, `clicks`) that both services share.
+- **backend/api/**: Node.js + Express (port 3000). Creates short links, redirects, logs clicks, and has an admin route.
+- **backend/analytics/**: Python + Flask (port 5001). Reports totals, the top 10 links, and clicks per day.
+- **backend/db/schema.sql**: the SQLite tables (`urls`, `clicks`) that both services share.
 
 ## Setup
 ```bash
 # API
-cd api
+cd backend/api
 npm install
 cp .env.example .env   # then set ADMIN_API_KEY and IP_HASH_SALT
 
@@ -23,15 +23,15 @@ venv/bin/pip install -r requirements.txt
 
 ## Run (two terminals)
 ```bash
-cd api && node src/server.js
-cd analytics && venv/bin/python src/app.py
+cd backend/api && node src/server.js
+cd backend/analytics && venv/bin/python src/app.py
 ```
 Then open `frontend/index.html` in a browser.
 
 ## Test
 ```bash
-cd api && node tests/api.test.js          # API must be running
-cd analytics && venv/bin/python -m pytest
+cd backend/api && node tests/api.test.js          # API must be running
+cd backend/analytics && venv/bin/python -m pytest
 ```
 
 ## API
